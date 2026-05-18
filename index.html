@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniversário da Zoe · Seleção Confirmada</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde:      #009C3B;
+    --verde-dk:   #007A2E;
+    --verde-lt:   #E6F5EC;
+    --amarelo:    #FFDF00;
+    --amarelo-dk: #C8AE00;
+    --azul:       #002776;
+    --azul-md:    #003DA6;
+    --azul-lt:    #E6EBF5;
+    --branco:     #FFFFFF;
+    --bg:         #F2F4F0;
+    --borda:      #DDE0D8;
+    --texto:      #111111;
+    --texto-s:    #505548;
+    --radius:     16px;
+    --radius-sm:  10px;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--texto);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER FAIXA ── */
+  .top-bar {
+    background: var(--azul);
+    padding: 1.5rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-bar::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 28px;
+    background: var(--amarelo);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .top-bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 14px;
+    background: var(--verde);
+    clip-path: ellipse(45% 100% at 50% 100%);
+  }
+
+  .top-bar .eyebrow {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    margin-bottom: .5rem;
+  }
+  .top-bar h1 {
+    font-size: clamp(1.9rem, 7vw, 2.9rem);
+    font-weight: 800;
+    color: var(--branco);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  .top-bar h1 em {
+    font-style: normal;
+    color: var(--amarelo);
+  }
+  .top-bar .sub {
+    font-size: .9rem;
+    color: rgba(255,255,255,.65);
+    margin-top: .4rem;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--branco);
+    border-radius: var(--radius);
+    border: 1px solid var(--borda);
+    box-shadow: 0 2px 18px rgba(0,39,118,.07);
+    padding: 1.75rem;
+    margin-top: 1.25rem;
+  }
+
+  /* ── DETALHES DO EVENTO ── */
+  .event-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ev-item {
+    background: var(--bg);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    padding: .8rem 1rem;
+  }
+  .ev-item .lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--texto-s);
+    margin-bottom: 3px;
+  }
+  .ev-item .val {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--azul);
+  }
+
+  .ev-local {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .ev-local .val { font-weight: 600; font-size: .9rem; }
+
+  /* ── BOTÃO COPIAR ── */
+  .btn-copiar {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid var(--azul-md);
+    color: var(--azul-md);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    padding: 6px 13px;
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background .2s, color .2s, transform .1s;
+  }
+  .btn-copiar:hover { background: var(--azul-lt); }
+  .btn-copiar:active { transform: scale(.96); }
+  .btn-copiar.copiado {
+    background: var(--verde-lt);
+    border-color: var(--verde);
+    color: var(--verde-dk);
+  }
+  .btn-copiar svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+
+  /* ── BRASÃO / EMBLEMA ── */
+  .emblem {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem 1rem;
+    background: var(--azul);
+    border-radius: var(--radius-sm);
+    color: var(--branco);
+  }
+  .emblem .ball { font-size: 1.6rem; line-height: 1; }
+  .emblem p { font-size: .82rem; font-weight: 600; opacity: .85; }
+  .emblem strong { display: block; font-size: 1rem; font-weight: 800; color: var(--amarelo); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 1.5rem 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: var(--borda);
+  }
+  .divider span {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--texto-s);
+    white-space: nowrap;
+  }
+
+  /* ── FORMULÁRIO ── */
+  .sec-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 1rem;
+  }
+
+  .form-group { margin-bottom: .85rem; }
+  .form-group label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--texto-s);
+    margin-bottom: 5px;
+    letter-spacing: .02em;
+  }
+  .form-group input {
+    width: 100%;
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius-sm);
+    padding: .7rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--texto);
+    background: var(--branco);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-group input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(0,156,59,.13);
+  }
+  .form-group input::placeholder { color: #AAAA9F; }
+  .form-group input.erro { border-color: #D83030; box-shadow: 0 0 0 3px rgba(216,48,48,.12); }
+
+  .btn-confirmar {
+    width: 100%;
+    padding: .9rem;
+    background: var(--verde);
+    color: var(--branco);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: .01em;
+    transition: background .2s, transform .1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-confirmar:hover { background: var(--verde-dk); }
+  .btn-confirmar:active { transform: scale(.98); }
+
+  /* ── SUCESSO ── */
+  .success-box {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .6rem;
+    padding: 1.5rem 1rem;
+  }
+  .success-box.visible { display: flex; }
+  .success-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .success-box h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--verde-dk);
+  }
+  .success-box p {
+    font-size: .88rem;
+    color: var(--texto-s);
+    max-width: 280px;
+  }
+
+  /* ── LISTA ── */
+  .list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .numero {
+    background: var(--amarelo);
+    color: var(--azul);
+    font-size: .75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    padding: 1.75rem 1rem;
+    border: 1.5px dashed var(--borda);
+    border-radius: var(--radius-sm);
+    text-align: center;
+  }
+  .empty-state .ball-big { font-size: 2rem; }
+  .empty-state p { font-size: .88rem; color: var(--texto-s); font-weight: 500; }
+
+  .guest-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  .guest-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .65rem .9rem;
+    background: var(--bg);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--texto);
+    animation: slideIn .3s ease;
+  }
+  .guest-item.destaque {
+    background: var(--verde-lt);
+    border-color: #96D6AC;
+  }
+  .guest-item .numero-camisa {
+    font-size: .7rem;
+    font-weight: 800;
+    color: var(--azul-md);
+    min-width: 22px;
+    text-align: right;
+  }
+  .guest-item.destaque .numero-camisa { color: var(--verde-dk); }
+  .guest-item .bola { font-size: .85rem; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── FOOTER ── */
+  .rodape {
+    text-align: center;
+    font-size: .75rem;
+    color: var(--texto-s);
+    opacity: .6;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 400px) {
+    .top-bar { padding: 1.25rem 1rem 2.5rem; }
+    .card { padding: 1.25rem; }
+    .event-grid { grid-template-columns: 1fr; }
+    .ev-local { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top-bar">
+  <p class="eyebrow">⚽ Convite Especial</p>
+  <h1>Aniversário<br>da <em>Zoe</em></h1>
+  <p class="sub">A nossa craque está comemorando!</p>
+</div>
+
+<div class="wrapper">
+
+  <!-- CARD EVENTO -->
+  <div class="card">
+    <div class="emblem">
+      <div class="ball">🏆</div>
+      <div>
+        <strong>27 de Junho · Sábado</strong>
+        <p>A grande final começa às 17h00</p>
+      </div>
+    </div>
+
+    <div class="divider"><span>Detalhes do jogo</span></div>
+
+    <div class="event-grid">
+      <div class="ev-item">
+        <div class="lbl">📅 Data</div>
+        <div class="val">27 de Junho</div>
+      </div>
+      <div class="ev-item">
+        <div class="lbl">🕔 Horário</div>
+        <div class="val">17h00</div>
+      </div>
+      <div class="ev-item ev-local">
+        <div>
+          <div class="lbl">📍 Estádio</div>
+          <div class="val">SHA Conjunto 5, Chácara 131</div>
+        </div>
+        <button class="btn-copiar" id="btn-copiar" onclick="copiarEndereco()">
+          <svg viewBox="0 0 24 24"><path d="M16 1H4C3 1 2 2 2 3v14h2V3h12V1zm3 4H8C7 5 6 6 6 7v14c0 1 1 2 2 2h11c1 0 2-1 2-2V7c0-1-1-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span id="copiar-txt">Copiar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD RSVP -->
+  <div class="card">
+    <div id="rsvp-form">
+      <p class="sec-title">⚽ Entre para a seleção</p>
+      <div class="form-group">
+        <label for="nome">Seu nome completo</label>
+        <input type="text" id="nome" placeholder="Ex: Ronaldo Fenômeno" autocomplete="name" />
+      </div>
+      <button class="btn-confirmar" onclick="confirmarPresenca()">
+        🟢 Confirmar Presença
+      </button>
+    </div>
+
+    <div class="success-box" id="success-box">
+      <div class="success-icon">🏅</div>
+      <h3>Você está escalado!</h3>
+      <p id="success-msg">Presença confirmada na nossa seleção! Nos vemos no campo em 27/06.</p>
+    </div>
+  </div>
+
+  <!-- CARD LISTA -->
+  <div class="card">
+    <div class="list-header">
+      <p class="sec-title" style="margin:0">⚽ Craques Confirmados</p>
+      <span class="numero" id="total">0</span>
+    </div>
+    <div id="lista-area"></div>
+  </div>
+
+  <p class="rodape">Sábado, 27 de Junho · SHA Conjunto 5, Chácara 131 · Brasília-DF</p>
+</div>
+
+<script>
+  const KEY = 'rsvp_zoe_copa_2025';
+
+  function getGuests() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+    catch { return []; }
+  }
+
+  function saveGuest(name) {
+    const list = getGuests();
+    list.unshift(name);
+    localStorage.setItem(KEY, JSON.stringify(list));
+  }
+
+  function renderLista(novoNome) {
+    const guests = getGuests();
+    const area = document.getElementById('lista-area');
+    document.getElementById('total').textContent = guests.length;
+
+    if (guests.length === 0) {
+      area.innerHTML = `
+        <div class="empty-state">
+          <div class="ball-big">⚽</div>
+          <p>Nenhum jogador escalado ainda.<br>Seja o primeiro a confirmar!</p>
+        </div>`;
+      return;
+    }
+
+    const ul = document.createElement('ul');
+    ul.className = 'guest-list';
+
+    guests.forEach((g, i) => {
+      const li = document.createElement('li');
+      const isNovo = (i === 0 && novoNome && g === novoNome);
+      li.className = 'guest-item' + (isNovo ? ' destaque' : '');
+      li.innerHTML = `
+        <span class="numero-camisa">#${guests.length - i}</span>
+        <span class="bola">⚽</span>
+        <span>${g}</span>`;
+      ul.appendChild(li);
+    });
+
+    area.innerHTML = '';
+    area.appendChild(ul);
+  }
+
+  function confirmarPresenca() {
+    const input = document.getElementById('nome');
+    const name = input.value.trim();
+
+    if (!name || name.length < 2) {
+      input.classList.add('erro');
+      input.focus();
+      setTimeout(() => input.classList.remove('erro'), 1400);
+      return;
+    }
+
+    saveGuest(name);
+
+    document.getElementById('rsvp-form').style.display = 'none';
+    const box = document.getElementById('success-box');
+    box.classList.add('visible');
+    document.getElementById('success-msg').textContent =
+      `${name}, você está escalado(a) para a festa! Nos vemos no campo em 27/06. 🏆`;
+
+    renderLista(name);
+  }
+
+  function copiarEndereco() {
+    const addr = 'SHA Conjunto 5, Chácara 131, Brasília-DF';
+    navigator.clipboard.writeText(addr).then(() => {
+      const btn = document.getElementById('btn-copiar');
+      const txt = document.getElementById('copiar-txt');
+      btn.classList.add('copiado');
+      txt.textContent = 'Copiado!';
+      setTimeout(() => {
+        btn.classList.remove('copiado');
+        txt.textContent = 'Copiar';
+      }, 2200);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = addr;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    });
+  }
+
+  document.getElementById('nome').addEventListener('keydown', e => {
+    if (e.key === 'Enter') confirmarPresenca();
+  });
+
+  renderLista();
+</script>
+</body>
+</html>
